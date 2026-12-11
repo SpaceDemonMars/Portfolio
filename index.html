@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paige Atkins | Game Developer Portfolio</title>
+    <meta name="description" content="Portfolio of games by Paige Atkins.">
+
+    <style>
+        :root {
+            --bg: #12131a;
+            --surface: #1c1e29;
+            --border: #2c2f40;
+            --text: #ecebe6;
+            --muted: #9a9cab;
+            --accent: #f05979;
+            --max-width: 1000px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+            a:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 3px;
+            }
+
+        .wrap {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 4.5rem 0 3.5rem;
+        }
+
+            header h1 {
+                font-size: clamp(2.2rem, 6vw, 3.8rem);
+                line-height: 1.1;
+                letter-spacing: -0.02em;
+            }
+
+            header .tagline {
+                margin-top: 0.75rem;
+                font-size: 1.15rem;
+                color: var(--muted);
+            }
+
+        nav {
+            margin-top: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+            nav a {
+                color: var(--text);
+                text-decoration: none;
+                font-weight: 600;
+                border-bottom: 2px solid var(--accent);
+                padding-bottom: 2px;
+            }
+
+                nav a:hover {
+                    color: var(--accent);
+                }
+
+        section {
+            padding: 3.5rem 0;
+        }
+
+            section h2 {
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.18em;
+                color: var(--accent);
+                margin-bottom: 1.25rem;
+            }
+
+        #about p {
+            max-width: 65ch;
+            font-size: 1.1rem;
+        }
+
+            #about p + p {
+                margin-top: 1rem;
+            }
+
+        .games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+            .game:hover {
+                transform: translateY(-4px);
+                border-color: var(--accent);
+            }
+
+            .game img {
+                width: 100%;
+                aspect-ratio: 315 / 250;
+                object-fit: cover;
+                display: block;
+                background: var(--border);
+            }
+
+        .game-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            flex: 1;
+        }
+
+        .game h3 {
+            font-size: 1.3rem;
+            line-height: 1.25;
+        }
+
+        .game .tags {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .game p {
+            color: var(--muted);
+            flex: 1;
+        }
+
+        .game .play {
+            align-self: flex-start;
+            margin-top: 0.5rem;
+            padding: 0.55rem 1rem;
+            background: var(--accent);
+            color: #14110f;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+            .game .play:hover {
+                filter: brightness(1.1);
+            }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0 3rem;
+            color: var(--muted);
+        }
+
+        .socials {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+            .socials a {
+                color: var(--text);
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .socials a:hover {
+                    color: var(--accent);
+                }
+
+        footer small {
+            font-size: 0.85rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .game {
+                transition: none;
+            }
+
+                .game:hover {
+                    transform: none;
+                }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="wrap">
+            <h1>Paige Atkins</h1>
+            <p class="tagline">I make games. Graduating 12/25/26 and Looking for Work!</p>
+
+            <nav aria-label="Page sections">
+                <a href="#about">About</a>
+                <a href="#games">Games</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="about">
+            <div class="wrap">
+                <h2>About Me</h2>
+                <p>
+                    Hi, I'm Paige! I'm studying Game Development at Full Sail University. I like MMORPGs, Strategy Games, Ice Hockey and SWORDS!
+                </p>
+                <p>
+                    Currently looking for internships as a Tools, Gameplay or UI Programmer. <br /> 
+                    I am less skilled in the areas AI (NPC/Enemy) and Engine Programming, though I am interested in learning more about them.
+                </p>
+            </div>
+        </section>
+
+        <section id="games">
+            <div class="wrap">
+                <h2>My Games</h2>
+
+                <div class="games">
+
+                    <article class="game">
+                        <img src="https://img.itch.zone/aW1nLzMzNjU5MjI4LnBuZw==/original/4mzJtO.png"
+                             alt="Highway Heat cover art" loading="lazy">
+                        <div class="game-body">
+                            <h3>Highway Heat</h3>
+                            <span class="tags">Retro Arcade &middot; Windows</span>
+                            <p>
+                                Highway Heat is a Retro Arcade style game, in a custom 2.5D engine themed after the Arcade Game '1942'. <br />
+                                This was a school project in which I learned GateWare, Vulkan, Dear ImGUI and EnTT. <br />
+                                My contributions to the project include the engine's rendering, 3D text system and custom camera system.
+                            </p>
+                            <a class="play" href="https://spacedemonmars.itch.io/highway-heat" target="_blank" rel="noopener">View on itch.io</a>
+                        </div>
+                    </article>
+
+                    <article class="game">
+                        <img src="https://img.itch.zone/aW1nLzI0NjU5OTUzLnBuZw==/original/fgadGf.png"
+                             alt="Starship Slinger cover art" loading="lazy">
+                        <div class="game-body">
+                            <h3>Starship Slinger</h3>
+                            <span class="tags">Puzzle &middot; Racing &middot; Space</span>
+                            <p>
+                                Starship Slinger is a racing puzzle game made for a game jam. <br />
+                                In the game, you pilot a spaceship and attempt to reach a space station as fast as possible by using the gravity of the planets around you. <br />
+                                For this game, I worked on the Stat System for both the Spaceships and Planets, Level Scoring, UI, Settings and Save features.
+                            </p>
+                            <a class="play" href="https://sirva1iant.itch.io/starship-slinger" target="_blank" rel="noopener">View on itch.io</a>
+                        </div>
+                    </article>
+
+                    <article class="game">
+                        <img src="https://img.itch.zone/aW1nLzIxMDM1NTQ0LnBuZw==/original/dhBK5o.png"
+                             alt="Echoes of the Undertow cover art" loading="lazy">
+                        <div class="game-body">
+                            <h3>Echoes of the Undertow</h3>
+                            <span class="tags">Survival Horror &middot; Web &middot; Windows</span>
+                            <p>
+                                My first game project. Play as a diver solving the mystery of another divers' disappearance <br />
+                                For this game I created the Player Controls, Enemies and Creatures, Gear and Chests, UI, Settings and Save features.
+                            </p>
+                            <a class="play" href="https://spacedemonmars.itch.io/echoes-of-the-undertow" target="_blank" rel="noopener">View on itch.io</a>
+                        </div>
+                    </article>
+
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <div class="wrap">
+            <ul class="socials">
+                <li><a href="https://spacedemonmars.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+                <li><a href="https://github.com/SpaceDemonMars" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/paige-atkins-game-dev/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/marsandthebars/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.facebook.com/paige.atkins.5245/" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="mailto:paigeatkins.gamedev@gmail.com">Email</a></li>
+            </ul>
+
+            <small>
+                &copy; <span id="year"></span> Paige Atkins. Thanks for viewing, Contact Me!
+                <br />All rights reserved.
+            </small>
+        </div>
+    </footer>
+
+    <script>
+    document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
